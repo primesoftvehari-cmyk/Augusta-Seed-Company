@@ -94,8 +94,8 @@ export const ReportsComponent: React.FC<{
 
   const exportPdf = () => {
     const doc = new jsPDF();
-    doc.text(`AUGUSTA SEED COMPANY - ${reportType.toUpperCase()} REPORT`, 14, 15);
-    doc.text(`United Farm Road, Sahiwal | Period: ${dateFrom} to ${dateTo}`, 14, 22);
+    doc.text(`AUGUSTA SEED COMPANY (PVT.) LIMITED - ${reportType.toUpperCase()} REPORT`, 14, 15);
+    doc.text(`United Farm Road, Sahiwal | NTN: 7321665-3 | Period: ${dateFrom} to ${dateTo}`, 14, 22);
 
     if (reportType === 'sales') {
       autoTable(doc, {

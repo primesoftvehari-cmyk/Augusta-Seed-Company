@@ -135,7 +135,7 @@ export const SalesStaffBalanceReportComponent: React.FC = () => {
     doc.setFontSize(16);
     doc.text(compName, 14, 15);
     doc.setFontSize(9);
-    doc.text(`Address: ${compAddr} | Phone: ${compPhone}`, 14, 21);
+    doc.text(`Address: ${compAddr} | Phone: ${compPhone} | NTN: 7321665-3`, 14, 21);
     doc.setFontSize(12);
     doc.text(`SALES STAFF BALANCE LIST - ${selectedStaffName.toUpperCase()}`, 14, 29);
     doc.setFontSize(10);

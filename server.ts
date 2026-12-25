@@ -15,18 +15,18 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Initial Default Company Profile
 const DEFAULT_COMPANY_PROFILE = {
-  companyName: 'AUGUSTA SEED COMPANY',
+  companyName: 'AUGUSTA SEED COMPANY (PVT.) LIMITED',
   headOfficeAddress: 'UNITED FARM ROAD, GULSHAN-E-ALI BY PASS, SAHIWAL',
   phone: '03023576036',
   mobile: '03023576036',
   email: 'info@augustaseed.com',
   website: 'www.augustaseed.com',
-  ntn: '3023576-0',
-  strn: '30-02-3576-036-01',
+  ntn: '7321665-3',
+  strn: '7321665',
   logoUrl: '/augusta_seed_logo.jpg',
   financialYear: '2026-2027',
   invoiceFooter: 'Seeds sold are verified under Punjab Seed Corporation & FSC&RD certification standards. Goods once sold will not be accepted without valid batch verification.',
-  reportFooter: 'Computer generated official document. Augusta Seed Company Sahiwal.'
+  reportFooter: 'Computer generated official document. Augusta Seed Company (Pvt.) Limited Sahiwal.'
 };
 
 const DEFAULT_ADMIN = {
@@ -146,10 +146,10 @@ let store: MemoryStore = {
   invoices: [],
   mysqlConfig: {
     host: process.env.MYSQL_HOST || 'mysql.gb.stackcp.com',
-    port: Number(process.env.MYSQL_PORT || 43100),
-    user: process.env.MYSQL_USER || 'nasir-3d52',
+    port: Number(process.env.MYSQL_PORT || 46440),
+    user: process.env.MYSQL_USER || 'augustaFBR',
     password: process.env.MYSQL_PASSWORD || 'Nasir@22wb',
-    database: process.env.MYSQL_DATABASE || 'augustaseedcompany-353031357119',
+    database: process.env.MYSQL_DATABASE || 'augustaseedFBR-35303737dade',
     ssl: false
   }
 };
@@ -166,10 +166,12 @@ try {
     ...DEFAULT_COMPANY_PROFILE,
     ...(store.companyProfile || {})
   };
-  store.companyProfile.companyName = 'AUGUSTA SEED COMPANY';
+  store.companyProfile.companyName = 'AUGUSTA SEED COMPANY (PVT.) LIMITED';
   store.companyProfile.headOfficeAddress = 'UNITED FARM ROAD, GULSHAN-E-ALI BY PASS, SAHIWAL';
   store.companyProfile.phone = '03023576036';
   store.companyProfile.mobile = '03023576036';
+  store.companyProfile.ntn = '7321665-3';
+  store.companyProfile.strn = '7321665';
 } catch (e) {
   console.warn('Could not read existing local store:', e);
 }
@@ -341,10 +343,10 @@ CREATE TABLE IF NOT EXISTS invoices (
 // Initialize MySQL if config is provided
 async function initMySQL(config?: { host: string; port: number; user: string; password?: string; database: string; ssl?: boolean }) {
   const host = (config?.host || process.env.MYSQL_HOST || 'mysql.gb.stackcp.com').trim();
-  const port = Number(config?.port || process.env.MYSQL_PORT || 45713);
-  const user = (config?.user || process.env.MYSQL_USER || 'nasir-8e7b').trim();
-  const password = config?.password !== undefined ? config.password : (process.env.MYSQL_PASSWORD || 'GtPyXs|u4Oc');
-  const database = (config?.database || process.env.MYSQL_DATABASE || 'AugustaSeedCompany-3530313592f0').trim();
+  const port = Number(config?.port || process.env.MYSQL_PORT || 46440);
+  const user = (config?.user || process.env.MYSQL_USER || 'augustaFBR').trim();
+  const password = config?.password !== undefined ? config.password : (process.env.MYSQL_PASSWORD || 'Nasir@22wb');
+  const database = (config?.database || process.env.MYSQL_DATABASE || 'augustaseedFBR-35303737dade').trim();
 
   if (!host || !user || !database) {
     mysqlConnected = false;
@@ -1359,7 +1361,7 @@ app.post('/api/vouchers', async (req: Request, res: Response) => {
         Number(voucher.totalAmount || 0),
         voucher.narration || null,
         voucher.createdBy || 'System',
-        voucher.createdAt ? new Date(voucher.createdAt) : new Date()
+        voucher.createdAt && !isNaN(new Date(voucher.createdAt).getTime()) ? new Date(voucher.createdAt) : new Date()
       ]);
     } catch (e: any) {
       console.error('MySQL write error (vouchers):', e);
@@ -1445,7 +1447,7 @@ app.post('/api/invoices', async (req: Request, res: Response) => {
         invoice.description || invoice.remarks || null,
         invoice.remarks || null,
         invoice.createdBy || 'System',
-        invoice.createdAt ? new Date(invoice.createdAt) : new Date()
+        invoice.createdAt && !isNaN(new Date(invoice.createdAt).getTime()) ? new Date(invoice.createdAt) : new Date()
       ]);
     } catch (e: any) {
       console.error('MySQL write error (invoices):', e);

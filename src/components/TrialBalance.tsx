@@ -182,9 +182,9 @@ export const TrialBalanceComponent: React.FC = () => {
   const handlePrintPDF = () => {
     const doc = new jsPDF('landscape');
     doc.setFontSize(16);
-    doc.text(companyProfile?.companyName || 'Augusta Seed Company', 14, 15);
+    doc.text(companyProfile?.companyName || 'AUGUSTA SEED COMPANY (PVT.) LIMITED', 14, 15);
     doc.setFontSize(12);
-    doc.text('Trial Balance Report (Account Type Wise)', 14, 22);
+    doc.text('Trial Balance Report (Account Type Wise) | NTN: 7321665-3', 14, 22);
     doc.setFontSize(10);
     doc.text(`Period: ${dateFrom} to ${dateTo}`, 14, 28);
 

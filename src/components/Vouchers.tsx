@@ -220,7 +220,7 @@ export const VouchersComponent: React.FC<{ currentUser: UserProfile; defaultType
       totalAmount: amount,
       narration,
       createdBy: currentUser.fullName,
-      createdAt: editingVoucher ? editingVoucher.createdAt : new Date().toISOString()
+      createdAt: editingVoucher?.createdAt || new Date().toISOString()
     };
 
     try {

@@ -72,7 +72,7 @@ export default function App() {
   const isAdmin = currentUser.role === 'ADMIN';
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-200 flex flex-col font-sans text-gray-900">
       <Navbar
         currentUser={currentUser}
         companyProfile={companyProfile}

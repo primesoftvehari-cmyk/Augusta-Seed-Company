@@ -12,18 +12,18 @@ import {
 } from '../types';
 
 export const DEFAULT_COMPANY_PROFILE: CompanyProfileData = {
-  companyName: 'AUGUSTA SEED COMPANY',
+  companyName: 'AUGUSTA SEED COMPANY (PVT.) LIMITED',
   headOfficeAddress: 'UNITED FARM ROAD, GULSHAN-E-ALI BY PASS, SAHIWAL',
   phone: '03023576036',
   mobile: '03023576036',
   email: 'info@augustaseed.com',
   website: 'www.augustaseed.com',
-  ntn: '3023576-0',
-  strn: '30-02-3576-036-01',
+  ntn: '7321665-3',
+  strn: '7321665',
   logoUrl: '/augusta_seed_logo.jpg',
   financialYear: '2026-2027',
   invoiceFooter: 'Seeds sold are verified under Punjab Seed Corporation & FSC&RD certification standards. Goods once sold will not be accepted without valid batch verification.',
-  reportFooter: 'Computer generated official document. Augusta Seed Company Sahiwal.'
+  reportFooter: 'Computer generated official document. Augusta Seed Company (Pvt.) Limited Sahiwal.'
 };
 
 export const DEFAULT_ADMIN_USER: UserProfile = {

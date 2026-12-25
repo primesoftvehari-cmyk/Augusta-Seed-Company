@@ -118,7 +118,7 @@ export const DailyTransactionReportComponent: React.FC = () => {
     doc.setFontSize(14);
     doc.text(compName, 14, 12);
     doc.setFontSize(12);
-    doc.text('DAILY TRANSACTION REPORT / REGISTER', 14, 18);
+    doc.text('DAILY TRANSACTION REPORT / REGISTER | NTN: 7321665-3', 14, 18);
     doc.setFontSize(10);
     doc.text(`Period: ${dateFrom} to ${dateTo}`, 14, 24);
 

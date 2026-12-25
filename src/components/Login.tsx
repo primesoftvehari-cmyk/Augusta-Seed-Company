@@ -106,9 +106,18 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess, onOpenMySQLModal }
             />
           </div>
 
-          <h1 className="text-xl font-black tracking-wide uppercase text-white">AUGUSTA SEED COMPANY</h1>
+          <h1 className="text-lg font-black tracking-wide uppercase text-white">AUGUSTA SEED COMPANY (PVT.) LIMITED</h1>
           <p className="text-xs text-emerald-200 mt-1 font-semibold">UNITED FARM ROAD, GULSHAN-E-ALI BY PASS, SAHIWAL</p>
-          <p className="text-xs text-emerald-300 mt-0.5 font-medium">PH: 03023576036</p>
+          <div className="flex items-center justify-center space-x-3 mt-1.5 text-[11px] text-emerald-300 font-medium">
+            <span>NTN: 7321665-3</span>
+            <span>•</span>
+            <span>REG: 7321665</span>
+            <span>•</span>
+            <span>PH: 03023576036</span>
+          </div>
+          <div className="mt-2 inline-flex items-center space-x-1 bg-emerald-950/80 px-2.5 py-0.5 rounded-full text-[10px] text-emerald-300 border border-emerald-700/50">
+            <span>📚 Financial Accounting & Ledger System</span>
+          </div>
         </div>
 
         {/* Form Body */}

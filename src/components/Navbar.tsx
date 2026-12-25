@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentUser, companyProfile, onL
   };
 
   return (
-    <header className="bg-black text-white shadow-md sticky top-0 z-30 border-b border-zinc-800">
+    <header className="bg-red-950 text-white shadow-md sticky top-0 z-30 border-b border-red-900">
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
         {/* Brand */}
         <div className="flex items-center space-x-3">
@@ -39,10 +39,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentUser, companyProfile, onL
             />
           </div>
           <div>
-            <h1 className="text-base font-black tracking-wider uppercase text-white flex items-center space-x-2">
-              <span>{companyProfile.companyName || 'AUGUSTA SEED COMPANY'}</span>
+            <h1 className="text-sm font-black tracking-wider uppercase text-white flex items-center space-x-2">
+              <span>{companyProfile.companyName || 'AUGUSTA SEED COMPANY (PVT.) LIMITED'}</span>
+              <span className="bg-red-900 text-red-200 text-[10px] px-2 py-0.5 rounded font-mono border border-red-700">NTN: {companyProfile.ntn || '7321665-3'}</span>
             </h1>
-            <p className="text-xs text-zinc-400 font-medium">
+            <p className="text-xs text-red-200/80 font-medium">
               {companyProfile.headOfficeAddress || 'UNITED FARM ROAD, GULSHAN-E-ALI BY PASS, SAHIWAL'} | PH: {companyProfile.phone || '03023576036'}
             </p>
           </div>
